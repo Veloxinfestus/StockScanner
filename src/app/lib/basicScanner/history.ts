@@ -24,7 +24,9 @@ export type LabeledSnapshot = {
   };
 };
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.STOCK_SCANNER_DATA_DIR
+  ? path.resolve(process.env.STOCK_SCANNER_DATA_DIR)
+  : path.join(process.cwd(), "scan-data");
 const LOG_FILE = path.join(DATA_DIR, "basic_feature_log.json");
 
 async function readLog(): Promise<LabeledSnapshot[]> {

@@ -2,12 +2,18 @@
   "name": "stock-scanner",
   "version": "0.1.0",
   "private": true,
+  "description": "Desktop stock scanner with confluence scoring and R:R setups",
+  "author": "Veloxinfestus",
+  "main": "desktop/main.cjs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "smoke:basic": "npx tsx scripts/smoke-basic-scan.ts"
+    "smoke": "npx tsx tools/smoke-basic-scan.ts",
+    "desktop": "concurrently -k \"cross-env PORT=3921 next dev -p 3921\" \"wait-on http://127.0.0.1:3921 && cross-env STOCK_SCANNER_EXTERNAL_SERVER=1 STOCK_SCANNER_PORT=3921 electron .\"",
+    "desktop:prepare": "node tools/prepare-desktop.mjs",
+    "desktop:build": "next build && npm run desktop:prepare && electron-builder --win dir --x64 && node tools/publish-app.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
@@ -19,10 +25,45 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
     "tsx": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.veloxinfestus.stockscanner",
+    "productName": "StockScanner",
+    "copyright": "Copyright © Veloxinfestus",
+    "directories": {
+      "output": "build-temp",
+      "buildResources": "desktop/assets"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "standalone",
+        "filter": ["**/*"]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "executableName": "StockScanner"
+    }
   }
 }

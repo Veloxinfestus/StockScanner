@@ -1,0 +1,18 @@
+STOCK SCANNER — START HERE
+==========================
+
+1. Open the folder:   Open-Scanner
+2. Double-click:      StockScanner.exe
+
+(or Open Stock Scanner.bat inside that folder)
+
+
+FOLDER GUIDE
+------------
+Open-Scanner/   = the app you run
+src/            = all scanner code (UI, API, strategies)
+desktop/        = desktop window wrapper
+tools/          = build scripts
+scan-data/      = saved guesses / accuracy logs
+public/         = images/static files
+build-temp/     = temporary build files (safe to ignore)

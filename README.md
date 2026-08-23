@@ -1,31 +1,27 @@
 # StockScanner
 
-Starter stock scanner focused on **multi-factor confluence** and **1:3 risk/reward** setups.
+## Where things are
 
-This is a decision-support prototype — not a trading bot. Indicators are logged so you can test them; nothing is assumed to have edge until history says so.
+| Folder | What it is |
+|--------|------------|
+| **Open-Scanner/** | **Run the app here** (`StockScanner.exe`) |
+| **src/** | Scanner UI + API + strategies (code) |
+| **desktop/** | Electron window shell |
+| **tools/** | Build / smoke-test scripts |
+| **public/** | Static web assets |
+| **scan-data/** | Guess history + feature logs |
+| **build-temp/** | Temporary packaging output (auto-created) |
 
-## Features
+## Open the app
 
-- Yahoo Finance intraday + daily bars
-- Feature snapshots (trend, volume, VWAP, RSI/MACD, Bollinger, gaps, levels, candles, time-of-day, SPY/QQQ relative strength)
-- Factor scorecard
-- Proposed entry / stop / +1R / +2R / +3R
-- Avoid flags (weak market, wide stop, lunch chop, low price, extension)
-- Feature log at `data/basic_feature_log.json` for later outcome labeling (`+3R before −1R`)
+Double-click:
 
-## Setup
+`Open-Scanner\StockScanner.exe`
+
+## Develop / rebuild
 
 ```bash
 npm install
-npm run dev
+npm run desktop          # dev
+npm run desktop:build    # refresh Open-Scanner/
 ```
-
-Open [http://localhost:3000/basic](http://localhost:3000/basic) or:
-
-```bash
-curl "http://localhost:3000/api/basic-scan?symbols=AAPL,NVDA,TSLA&limit=10"
-```
-
-## Design intent
-
-Objective function: **P(+3R before −1R)** with positive expected value after costs. Out-of-sample validation should come before trusting any weight set.
